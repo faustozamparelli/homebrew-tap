@@ -12,13 +12,12 @@ cask "gild" do
 
   app "Gild.app"
 
+  # Gild is not notarized yet: without this, every install and upgrade
+  # opens with macOS's "Move to Trash / Done" warning.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Gild.app"]
+  end
+
   # Recordings in ~/Library/Application Support/Gild are left alone on purpose.
   zap trash: "~/Library/Preferences/com.faustozamparelli.gild.plist"
-
-  caveats <<~EOS
-    Gild is not notarized yet, so the first launch shows a warning
-    with "Move to Trash" and "Done". Click Done (not Move to Trash), then
-    open System Settings > Privacy & Security, scroll down and click
-    Open Anyway next to "Gild was blocked".
-  EOS
 end
