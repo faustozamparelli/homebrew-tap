@@ -1,6 +1,6 @@
 cask "gild" do
-  version "0.1.1"
-  sha256 "97d235e3d233a1fc9e4dbcd3e72352251dc1ffa5a879d37f15cc58ef4b331ab7"
+  version "0.1.2"
+  sha256 "1d28e2a1ea52d66e6c118fb841160abd2a5befe0fd37c2695091169fc3f4accc"
 
   url "https://github.com/faustozamparelli/gild/releases/download/v#{version}/Gild-#{version}-macos-arm64.zip"
   name "Gild"
