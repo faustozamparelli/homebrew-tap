@@ -8,7 +8,7 @@ cask "gild" do
   homepage "https://github.com/faustozamparelli/gild"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Gild.app"
 
