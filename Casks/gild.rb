@@ -1,6 +1,6 @@
 cask "gild" do
-  version "0.1.0"
-  sha256 "82979701eeb71ac8f0f30fab0f04616922ce55e037f4a2e8a00107f8bc44618d"
+  version "0.1.1"
+  sha256 "97d235e3d233a1fc9e4dbcd3e72352251dc1ffa5a879d37f15cc58ef4b331ab7"
 
   url "https://github.com/faustozamparelli/gild/releases/download/v#{version}/Gild-#{version}-macos-arm64.zip"
   name "Gild"
@@ -16,7 +16,9 @@ cask "gild" do
   zap trash: "~/Library/Preferences/com.faustozamparelli.gild.plist"
 
   caveats <<~EOS
-    Gild is not notarized yet. If macOS blocks the first launch,
-    open System Settings > Privacy & Security and choose Open Anyway.
+    Gild is not notarized yet, so the first launch shows a warning
+    with "Move to Trash" and "Done". Click Done (not Move to Trash), then
+    open System Settings > Privacy & Security, scroll down and click
+    Open Anyway next to "Gild was blocked".
   EOS
 end
